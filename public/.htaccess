@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Redirigir www a non-www con HTTPS
+RewriteCond %{HTTP_HOST} ^www\.mbgestudiojuridico\.com\.ar [NC]
+RewriteRule ^(.*)$ https://mbgestudiojuridico.com.ar/$1 [L,R=301]
+
+# Forzar HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Soporte para React Router (SPA)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
